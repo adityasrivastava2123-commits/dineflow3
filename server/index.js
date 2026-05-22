@@ -73,7 +73,34 @@ app.get('/api/seed', async (req, res) => {
     await User.create({ name: 'Raj Kumar', email: 'admin@spicegarden.in', password: await bcrypt.hash('admin123', 12), phone: '+91 98765 00001', role: 'admin', restaurantId: restaurant._id });
     await User.create({ name: 'Kitchen Staff', email: 'kitchen@spicegarden.in', password: await bcrypt.hash('kitchen123', 12), role: 'kitchen', restaurantId: restaurant._id });
 
-    res.json({ success: true, message: 'Seeded! admin@spicegarden.in / admin123' });
+    const menuItems = [
+      { name: 'Paneer Tikka', description: 'Marinated cottage cheese grilled to perfection', price: 280, category: 'Starters', isVeg: true, isBestseller: true, preparationTime: 15 },
+      { name: 'Chicken Seekh Kebab', description: 'Spiced minced chicken on skewers', price: 320, category: 'Starters', isVeg: false, isBestseller: true, preparationTime: 20 },
+      { name: 'Veg Spring Rolls', description: 'Crispy rolls with mixed vegetables', price: 180, category: 'Starters', isVeg: true, preparationTime: 12 },
+      { name: 'Aloo Tikki Chaat', description: 'Crispy potato patties with tangy chutneys', price: 150, category: 'Starters', isVeg: true, preparationTime: 10 },
+      { name: 'Butter Chicken', description: 'Tender chicken in rich tomato-butter gravy', price: 380, category: 'Main Course', isVeg: false, isBestseller: true, preparationTime: 25 },
+      { name: 'Dal Makhani', description: 'Slow-cooked black lentils with cream and butter', price: 260, category: 'Main Course', isVeg: true, isBestseller: true, preparationTime: 20 },
+      { name: 'Palak Paneer', description: 'Fresh cottage cheese in spiced spinach gravy', price: 290, category: 'Main Course', isVeg: true, preparationTime: 18 },
+      { name: 'Mutton Rogan Josh', description: 'Aromatic Kashmiri lamb curry', price: 450, category: 'Main Course', isVeg: false, preparationTime: 35 },
+      { name: 'Kadai Chicken', description: 'Stir-fried chicken with bell peppers and spices', price: 360, category: 'Main Course', isVeg: false, preparationTime: 25 },
+      { name: 'Shahi Paneer', description: 'Royal cottage cheese in cashew-cream gravy', price: 310, category: 'Main Course', isVeg: true, preparationTime: 20 },
+      { name: 'Butter Naan', description: 'Leavened bread baked in tandoor with butter', price: 50, category: 'Breads', isVeg: true, preparationTime: 8 },
+      { name: 'Garlic Naan', description: 'Tandoor bread topped with fresh garlic and herbs', price: 65, category: 'Breads', isVeg: true, isBestseller: true, preparationTime: 8 },
+      { name: 'Laccha Paratha', description: 'Layered whole wheat bread from tandoor', price: 60, category: 'Breads', isVeg: true, preparationTime: 10 },
+      { name: 'Hyderabadi Chicken Biryani', description: 'Aromatic basmati rice with tender chicken', price: 420, category: 'Rice & Biryani', isVeg: false, isBestseller: true, preparationTime: 30 },
+      { name: 'Veg Biryani', description: 'Fragrant basmati rice with fresh vegetables and saffron', price: 300, category: 'Rice & Biryani', isVeg: true, preparationTime: 25 },
+      { name: 'Jeera Rice', description: 'Basmati rice tempered with cumin', price: 180, category: 'Rice & Biryani', isVeg: true, preparationTime: 15 },
+      { name: 'Gulab Jamun', description: 'Soft milk dumplings in rose-scented sugar syrup', price: 120, category: 'Desserts', isVeg: true, isBestseller: true, preparationTime: 5 },
+      { name: 'Kulfi Falooda', description: 'Traditional Indian ice cream with rose milk', price: 150, category: 'Desserts', isVeg: true, preparationTime: 5 },
+      { name: 'Gajar Ka Halwa', description: 'Slow-cooked carrot pudding with dry fruits', price: 130, category: 'Desserts', isVeg: true, preparationTime: 5 },
+      { name: 'Mango Lassi', description: 'Refreshing yogurt-based mango drink', price: 120, category: 'Beverages', isVeg: true, preparationTime: 5 },
+      { name: 'Masala Chai', description: 'Spiced Indian tea with ginger and cardamom', price: 60, category: 'Beverages', isVeg: true, preparationTime: 5 },
+      { name: 'Fresh Lime Soda', description: 'Freshly squeezed lime with soda', price: 80, category: 'Beverages', isVeg: true, preparationTime: 3 },
+    ];
+
+    await MenuItem.insertMany(menuItems.map((item, i) => ({ ...item, restaurantId: restaurant._id, sortOrder: i })));
+
+    res.json({ success: true, message: `Seeded! ${menuItems.length} menu items, admin@spicegarden.in / admin123` });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
